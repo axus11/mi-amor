@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For You ♥</title>
+<style>
+:root{--bg:#fff5f6;--card:#ffffff;--ink:#3a2530;--mute:#8a6b77;--accent:#e0446a;--accent2:#ff9fb5;--line:#f3d3dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1217;--card:#2a1b23;--ink:#fbe9ef;--mute:#c79aab;--accent:#ff6b8f;--accent2:#7a2d46;--line:#47283a}}
+:root[data-theme="dark"]{--bg:#1c1217;--card:#2a1b23;--ink:#fbe9ef;--mute:#c79aab;--accent:#ff6b8f;--accent2:#7a2d46;--line:#47283a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+section{max-width:640px;margin:0 auto;padding:56px 22px}
+h1{font-size:clamp(2.4rem,9vw,4rem);margin:.2em 0;line-height:1.1}
+h2{font-size:1.7rem;margin:0 0 6px}
+.sub{color:var(--mute);font-style:italic}
+.hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+.heart{font-size:3rem;color:var(--accent);animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.counter{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.counter div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;min-width:76px}
+.counter b{display:block;font-size:1.6rem;color:var(--accent)}
+.counter span{font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;font-size:1rem}
+button:active{transform:scale(.97)}
+.reason{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tl{border-left:2px solid var(--accent2);margin:20px 0 0 8px;padding-left:22px}
+.tl div{position:relative;margin-bottom:26px}
+.tl div::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.tl small{color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.final{text-align:center}
+#msg{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin-top:22px;white-space:pre-line;animation:in .7s}
+.fl{position:fixed;bottom:-30px;pointer-events:none;animation:up 3.5s linear forwards;color:var(--accent)}
+@keyframes up{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+footer{text-align:center;color:var(--mute);padding:30px 0 50px;font-size:.9rem}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#glow{position:fixed;left:-170px;top:-170px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,143,.28),transparent 65%);pointer-events:none;z-index:0;transition:transform .12s ease-out}
+section,footer{position:relative;z-index:1}
+h1{color:var(--accent);animation:glowp 3s ease-in-out infinite}
+@keyframes glowp{0%,100%{text-shadow:0 0 12px rgba(255,107,143,.25)}50%{text-shadow:0 0 38px rgba(255,107,143,.75)}}
+h1 span{display:inline-block;opacity:0;transform:translateY(50px) rotate(10deg) scale(.6);animation:letter .9s cubic-bezier(.2,.9,.3,1.4) forwards}
+@keyframes letter{to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(46px) scale(.98);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+.reason{transition:transform .15s ease-out,box-shadow .3s;will-change:transform}
+.reason:hover{box-shadow:0 14px 40px rgba(224,68,106,.25)}
+button{position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(224,68,106,.35)}
+button::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sh 3s infinite}
+@keyframes sh{to{left:140%}}
+.hero{will-change:opacity}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div id="glow"></div><canvas id="bg"></canvas>
+<section class="hero">
+  <div class="heart">♥</div>
+  <p class="sub" id="eyebrow"></p>
+  <h1 id="name"></h1>
+  <p class="sub">I made this for you. Scroll down ↓</p>
+  <div class="counter" id="counter"></div>
+</section>
+
+<section>
+  <h2>Reasons I love you</h2>
+  <p class="sub">Tap the button. There’s more than one.</p>
+  <div id="reasons"></div>
+  <button id="more">Show me a reason</button>
+</section>
+
+<section>
+  <h2>Our story so far</h2>
+  <div class="tl" id="timeline"></div>
+</section>
+
+<section class="final">
+  <h2>One last thing…</h2>
+  <button id="open">Open me</button>
+  <div id="msg"></div>
+</section>
+
+<footer id="foot"></footer>
+
+<script>
+// ✏️ EDIT THIS PART — make it yours
+const CONFIG = {
+  herName: "ሜልኮል ",
+  myName: "BIRUK",
+  eyebrow: "To the one who debugs my bad days",
+  startDate: "2025-04-4", // the day you got together (YYYY-MM-DD)
+  reasons: [
+    "Your laugh makes any bad day compile without errors.",
+    "You believe in me even when my code doesn’t run.",
+    "You’re the best part of every ordinary day.",
+    "Put your own inside joke here.",
+    "Put a tiny thing she does that you adore."
+  ],
+  timeline: [
+    { date: "", text: "ከሁሉም በላይ አንቺ የልቤ ሰላምና የነፍሴ እረፍት ነሽ።" },
+    { date: "", text: "በህይወቴ ውስጥ ካገኘኋቸው በረከቶች ሁሉ ትልቁ አንቺ ነሽ" },
+    { date: "", text: "ዓለም ብትቀየርም፣ የኔ ልብ ግን ሁሌም ወደ አንቺ ብቻ ያዘነብላል" },
+    { date: "", text: "አንቺ ለኔ ፍቅረኛዬ ብቻ ሳትሆኚ፣ የልቤ አክሊልና የነገ ተስፋዬ ነሽ።" }
+  ],
+  message: "Dear " + "ሜልኮል" + ",\n\nI write code for a living, but you’re the best thing I’ve ever built a life around.\n\nThank you for being you.\n\nForever yours,\nBIRUK "
+};
+
+const $ = id => document.getElementById(id);
+$("name").innerHTML = [...CONFIG.herName].map((ch,i) => `<span style="animation-delay:${.3+i*.07}s">${ch===" "?"&nbsp;":ch}</span>`).join("");
+$("eyebrow").textContent = CONFIG.eyebrow;
+$("foot").textContent = "Made with ♥ by " + CONFIG.myName;
+$("msg").textContent = CONFIG.message;
+document.title = "For " + CONFIG.herName + " ♥";
+
+// Timeline
+$("timeline").innerHTML = CONFIG.timeline.map(t =>
+  `<div><small>${t.date}</small><p style="margin:2px 0 0">${t.text}</p></div>`).join("");
+
+// Counter
+function tick(){
+  const ms = Date.now() - new Date(CONFIG.startDate).getTime();
+  if (isNaN(ms) || ms < 0) { $("counter").innerHTML = ""; return; }
+  const s = Math.floor(ms/1000);
+  const d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
+  $("counter").innerHTML = [[d,"days"],[h,"hours"],[m,"min"],[sec,"sec"]]
+    .map(([v,l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+}
+tick(); setInterval(tick, 1000);
+
+// Reasons
+let i = 0;
+$("more").onclick = () => {
+  const el = document.createElement("div");
+  el.className = "reason";
+  el.textContent = CONFIG.reasons[i % CONFIG.reasons.length];
+  $("reasons").appendChild(el);
+  i++;
+  hearts(4);
+  if (i >= CONFIG.reasons.length) $("more").textContent = "Still not enough ♥";
+};
+
+// Hearts
+function hearts(n){
+  for (let k = 0; k < n; k++){
+    const h = document.createElement("div");
+    h.className = "fl"; h.textContent = "♥";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (16 + Math.random()*26) + "px";
+    h.style.animationDelay = (Math.random()*0.6) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4500);
+  }
+}
+
+// Final message
+$("open").onclick = () => {
+  $("msg").style.display = "block";
+  $("open").style.display = "none";
+  hearts(30);
+  $("msg").scrollIntoView({behavior:"smooth", block:"center"});
+};
+// ✨ Animation layer
+(function(){
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv=$("bg"), cx=cv.getContext("2d"), g=$("glow"), dpr=Math.min(devicePixelRatio||1,2);
+let W,H; const P=[], m={x:-999,y:-999};
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+rs(); addEventListener("resize",rs);
+function mk(b,x,y){return{x:x??Math.random()*W,y:y??H+20,vx:b?(Math.random()-.5)*9:(Math.random()-.5)*.4,vy:b?(Math.random()-.9)*9:-(.3+Math.random()*.9),s:b?10+Math.random()*18:8+Math.random()*18,a:b?1:.15+Math.random()*.35,life:1,b,r:Math.random()*6.28,vr:(Math.random()-.5)*.03}}
+for(let i=0;i<45;i++){const p=mk(false);p.y=Math.random()*H;P.push(p)}
+addEventListener("pointermove",e=>{m.x=e.clientX;m.y=e.clientY;g.style.transform=`translate(${m.x}px,${m.y}px)`});
+window.burst=(x,y,n)=>{if(reduce)return;for(let i=0;i<n;i++)P.push(mk(true,x,y))};
+addEventListener("pointerdown",e=>burst(e.clientX,e.clientY,8));
+for(const id of ["more","open"]) $(id).addEventListener("click",e=>{const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,id==="open"?90:25);if(id==="open")setTimeout(()=>burst(W*.25,H*.5,50),300),setTimeout(()=>burst(W*.75,H*.5,50),600)});
+let c="#e0446a"; const col=()=>{c=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||c}; col(); setInterval(col,2000);
+function loop(){cx.clearRect(0,0,W,H);
+for(let i=P.length-1;i>=0;i--){const p=P[i];
+ const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy)||1;
+ if(!p.b&&d<140){p.x+=dx/d*(140-d)*.04;p.y+=dy/d*(140-d)*.04}
+ p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+ if(p.b){p.vy+=.18;p.vx*=.99;p.life-=.012;p.a=Math.max(p.life,0);if(p.life<=0){P.splice(i,1);continue}}
+ else if(p.y<-30){p.y=H+20;p.x=Math.random()*W}
+ cx.save();cx.globalAlpha=p.a;cx.fillStyle=c;cx.translate(p.x,p.y);cx.rotate(p.r);cx.font=p.s+"px Georgia";cx.textAlign="center";cx.fillText("♥",0,0);cx.restore()}
+requestAnimationFrame(loop)}
+if(!reduce) loop();
+
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll("section:not(.hero) > *, .tl > div").forEach((el,i)=>{el.classList.add("rv");if(el.parentElement.classList.contains("tl"))el.style.transitionDelay=(i%4)*.12+"s";io.observe(el)});
+
+// 3D tilt on reason cards
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".reason");if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(600px) rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.03)`});
+document.addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".reason");if(c)c.style.transform=""});
+
+// hero fades and drifts as you scroll
+const hero=document.querySelector(".hero");
+addEventListener("scroll",()=>{const t=Math.min(scrollY/(H*.8),1);hero.style.opacity=1-t;hero.style.transform=`translateY(${scrollY*.25}px) scale(${1-t*.08})`},{passive:true});
+})();
+</script>
+</body>
+</html>
